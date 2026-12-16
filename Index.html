@@ -57,11 +57,12 @@
     .chip b { background: #9C8272; color: var(--paper); border-radius: 999px; padding: 0 8px; font-weight: 400; font-size: 11px; line-height: 19px; }
     .sketch { }
     #joystick-base {
-      width: 108px; height: 108px; border-radius: 9999px; position: relative; touch-action: none;
+      width: 152px; height: 152px; border-radius: 9999px; position: relative; touch-action: none; margin: 0 0 22px 30px;
       background-color: rgba(250, 244, 231, 0.9); border: 2.2px solid var(--line);
     }
+    #joystick-base::before { content:''; position:absolute; inset:-26px; border-radius:9999px; }
     #joystick-knob {
-      width: 44px; height: 44px; border-radius: 9999px; background-color: #E9A895;
+      width: 62px; height: 62px; border-radius: 9999px; background-color: #E9A895;
       border: 2.2px solid var(--line); position: absolute; top: 50%; left: 50%;
       transform: translate(-50%, -50%); pointer-events: none;
     }
@@ -80,7 +81,7 @@
       #hud #btn-respawn { width: 32px !important; padding: 0 !important; justify-content: center; }
       #hud .fixed.right-4.top-1\/2 { display: none !important; }
       #touch-controls { bottom: 10px !important; left: 14px !important; right: 14px !important; }
-      #joystick-base { transform: scale(.82); transform-origin: bottom left; }
+      #joystick-base { width: 136px !important; height: 136px !important; margin: 0 0 16px 24px !important; }
       #btn-touch-jump { width: 64px !important; height: 64px !important; margin: 0 28px 24px 0 !important; }
       #cp-toast { top: 48px !important; }
     }
