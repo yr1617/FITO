@@ -66,6 +66,8 @@
       transform: translate(-50%, -50%); pointer-events: none;
     }
 
+    #touch-controls { display: none; }
+    @media (pointer: coarse), (hover: none) { #touch-controls { display: flex; } }
     /* Short landscape phones (browser bars eat height): compact HUD, no overlaps */
     @media (max-height: 520px) {
       #hud > div.absolute.top-4.left-4 { top: 8px !important; left: 8px !important; }
@@ -140,7 +142,7 @@
       </div>
     </div>
 
-    <div id="touch-controls" class="pointer-events-auto fixed bottom-5 left-5 right-5 flex justify-between items-end md:hidden">
+    <div id="touch-controls" class="pointer-events-auto fixed bottom-5 left-5 right-5 flex justify-between items-end z-20">
       <div id="joystick-base"><div id="joystick-knob"></div></div>
       <button id="btn-touch-jump" class="w-[74px] h-[74px] rounded-full text-sm" style="background:#E9A895; border:2.2px solid #86695A; color:#5A4237; box-shadow:0 4px 12px rgba(107,80,67,.18); font-weight:700; letter-spacing:.04em;">JUMP</button>
     </div>
@@ -1016,7 +1018,7 @@
     const canvas = document.getElementById('game-canvas');
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
     const IS_TOUCH = matchMedia('(pointer: coarse)').matches;
-    let pixelCap = IS_TOUCH ? 1.5 : 2;
+    let pixelCap = 2;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, pixelCap));
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.shadowMap.enabled = true;
@@ -6161,8 +6163,8 @@
       perfFrames++; perfAcc += (now - (perfLast || now)); perfLast = now;
       if (perfAcc > 2000) {
         const fps = perfFrames * 1000 / perfAcc;
-        if (state.started && fps < 40 && pixelCap > 1) {
-          pixelCap = Math.max(1, pixelCap - 0.25);
+        if (state.started && fps < 30 && pixelCap > 1.25) {
+          pixelCap = Math.max(1.25, pixelCap - 0.25);
           renderer.setPixelRatio(Math.min(window.devicePixelRatio, pixelCap));
           renderer.setSize(window.innerWidth, window.innerHeight);
         }
